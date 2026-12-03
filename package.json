@@ -1,8 +1,16 @@
 {
   "name": "@earendil-works/pi-subagent",
   "version": "0.1.0",
+  "description": "Pi extension: hand work to child Pis in tmux, with a queue, time limits, worktrees, and answers delivered to your chat.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ioanlucut/pi-subagent.git"
+  },
+  "homepage": "https://github.com/ioanlucut/pi-subagent#readme",
   "private": true,
-  "keywords": ["pi-package"],
+  "keywords": [
+    "pi-package"
+  ],
   "type": "module",
   "scripts": {
     "test": "node --test",
@@ -14,7 +22,10 @@
     "subagent": "./subagent.ts"
   },
   "pi": {
-    "extensions": ["./index.ts"]
+    "extensions": [
+      "./index.ts"
+    ],
+    "image": "https://raw.githubusercontent.com/ioanlucut/pi-subagent/main/docs/assets/banner.png"
   },
   "peerDependencies": {
     "@earendil-works/pi-ai": "*",

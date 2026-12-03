@@ -1,22 +1,6 @@
-<div align="center">
+# pi-subagent
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/banner-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/banner-light.svg">
-  <img alt="Pi Subagent: a parent Pi hands work to child Pis and gets their answers back" src="docs/assets/banner-light.svg" width="100%">
-</picture>
-
-[![test](https://github.com/ioanlucut/pi-subagent/actions/workflows/test.yml/badge.svg)](https://github.com/ioanlucut/pi-subagent/actions/workflows/test.yml)
-![tests](https://img.shields.io/badge/tests-222-2ea44f)
-![pi](https://img.shields.io/badge/pi-1.5.2-6E56CF)
-![node](https://img.shields.io/badge/node-%E2%89%A522.19-339933?logo=node.js&logoColor=white)
-![tmux](https://img.shields.io/badge/needs-tmux-1BB91F?logo=tmux&logoColor=white)
-
-**[Quick start](#quick-start)** · **[Features](#features)** · **[How it works](#how-it-works)** · **[Reference](#reference)** · **[Trust limits](#trust-limits)** · **[Help](#help-and-known-limits)**
-
-</div>
-
-**Pi Subagent lets your [Pi](https://pi.dev) hand work to other Pis.** Each **subagent** (a *child*) is a full Pi in its own [tmux](https://github.com/tmux/tmux) session, started by your Pi (the *parent*) for one job: review a diff, investigate a bug, implement a ticket. Children work in parallel and do not fill your context; each answer arrives in your chat when it is done.
+**Pi Subagent lets your [Pi](https://pi.dev) hand work to other Pis.** Each **subagent** (a *child*) is a full Pi in its own [tmux](https://github.com/tmux/tmux) session, started by your Pi (the *parent*) for one job: review a diff, investigate a bug, implement a ticket.
 
 ```text
 you  ──►  parent Pi  ──spawn──►  ⟳ review     own Pi · own tmux session · read-only tools
@@ -25,20 +9,43 @@ you  ──►  parent Pi  ──spawn──►  ⟳ review     own Pi · own tm
                      ◄────────  "Subagent review (a1b2c3) finished … <answer>"
 ```
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/banner-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/banner-light.svg">
+  <img alt="A parent Pi hands work to child Pis in tmux and gets their answers back" src="docs/assets/banner-light.svg" width="100%">
+</picture>
+
+```sh
+git clone https://github.com/ioanlucut/pi-subagent.git ~/src/pi-subagent
+ln -s ~/src/pi-subagent/subagent.ts ~/.local/bin/subagent   # optional: the CLI on PATH
+```
+
+Add the clone to `packages` in `~/.pi/agent/settings.json`, then `/reload` in Pi.
+
+[![test](https://github.com/ioanlucut/pi-subagent/actions/workflows/test.yml/badge.svg)](https://github.com/ioanlucut/pi-subagent/actions/workflows/test.yml)
+![tests](https://img.shields.io/badge/tests-222-2ea44f)
+![pi](https://img.shields.io/badge/pi-1.5.2-6E56CF)
+![node](https://img.shields.io/badge/node-%E2%89%A522.19-339933?logo=node.js&logoColor=white)
+![tmux](https://img.shields.io/badge/needs-tmux-1BB91F?logo=tmux&logoColor=white)
+
+Children work in parallel and do not fill your context; each answer arrives in your chat when it is done.
+
+**[Quick start](#quick-start)** · **[Features](#features)** · **[How it works](#how-it-works)** · **[Reference](#reference)** · **[Trust limits](#trust-limits)** · **[Help](#help-and-known-limits)**
+
 > [!TIP]
 > You do not need to learn a command. Ask Pi in plain words, such as *"get a read-only review of this diff from another model"*. The package gives Pi a `subagent` tool and a skill that tells it how.
 
 ## Quick start
 
 ```sh
-git clone git@github.com:ioanlucut/pi-subagent.git ~/WORK/dev/pi-subagent
-ln -s ~/WORK/dev/pi-subagent/subagent.ts ~/.local/bin/subagent   # optional: the CLI on PATH
+git clone https://github.com/ioanlucut/pi-subagent.git ~/src/pi-subagent
+ln -s ~/src/pi-subagent/subagent.ts ~/.local/bin/subagent   # optional: the CLI on PATH
 ```
 
 Add the clone to `packages` in `~/.pi/agent/settings.json`, then run `/reload` in Pi:
 
 ```json
-{ "packages": ["/Users/<you>/WORK/dev/pi-subagent"] }
+{ "packages": ["/Users/<you>/src/pi-subagent"] }
 ```
 
 Then ask Pi:
@@ -239,7 +246,7 @@ Full table: [Lifecycle](#lifecycle).
 
 ## Where this fork comes from
 
-This is a fork of [badlogic/pi-subagent](https://github.com/badlogic/pi-subagent) by [Mario Zechner](https://mariozechner.at), who also created Pi. His design is the core: each child is a full Pi in its own tmux session, answers come from the saved transcript and not the screen, and children pause and resume with their parent. Upstream has the CLI (`spawn`, `list`, `status`, `rename`, `wait`, `send`, `stop`) and attaching to a child. Upstream has issues and pull requests disabled, so the changes live here.
+This is a fork of the [pi-subagent](https://github.com/badlogic/pi-subagent/tree/4fc1fe5178d1a2b474794a5ee39e7295844e9d3c) extension. Its design is the core: each child is a full Pi in its own tmux session, answers come from the saved transcript and not the screen, and children pause and resume with their parent. Upstream has the CLI (`spawn`, `list`, `status`, `rename`, `wait`, `send`, `stop`) and attaching to a child. Upstream has issues and pull requests disabled, so the changes live here.
 
 <details>
 <summary><b>What this fork adds, and the two upstream bugs it fixes</b></summary>
@@ -306,17 +313,17 @@ Everything below is the full reference: install, every command and option, confi
 Clone the fork and add it to `packages` in `~/.pi/agent/settings.json`:
 
 ```sh
-git clone git@github.com:ioanlucut/pi-subagent.git ~/WORK/dev/pi-subagent
+git clone https://github.com/ioanlucut/pi-subagent.git ~/src/pi-subagent
 ```
 
 ```json
-{ "packages": ["/Users/<you>/WORK/dev/pi-subagent"] }
+{ "packages": ["/Users/<you>/src/pi-subagent"] }
 ```
 
 Pi installs no package `bin` entries, so link the CLI into a directory on your `PATH`:
 
 ```sh
-ln -s ~/WORK/dev/pi-subagent/subagent.ts ~/.local/bin/subagent
+ln -s ~/src/pi-subagent/subagent.ts ~/.local/bin/subagent
 ```
 
 Run `/reload` in each open Pi. The extension brings its own `subagent` skill and a `subagent` model tool, so the model in Pi can delegate without more setup, even when the CLI is not on `PATH`. To check: `subagent list` prints `No subagents`.
@@ -514,7 +521,7 @@ Why it is written this way:
 - **No majority vote.** One correct finding beats two wrong agreements. The parent checks each finding against the code itself.
 - **Stop them afterward.** Children live until `subagent stop`, also after they finish.
 
-The short form, from Mario Zechner, the upstream author ([how i use subagents 99.99% of the time](https://x.com/badlogicgames/status/2110112810420351326)):
+The short form, as upstream puts it ([how i use subagents 99.99% of the time](https://x.com/badlogicgames/status/2110112810420351326)):
 
 ```text
 Audit using three independent subagents:
@@ -545,7 +552,7 @@ subagent spawn --name implement --file /tmp/spec.md \
 Two children that edit the same checkout will conflict. Give each its own worktree with `--worktree`:
 
 ```sh
-subagent spawn --name impl-17 --cwd ~/WORK/dev/my-app --worktree 17_login --base main --file /tmp/spec.md
+subagent spawn --name impl-17 --cwd ~/src/my-app --worktree 17_login --base main --file /tmp/spec.md
 ```
 
 The child works in `~/WORK/dev/.worktrees/my-app/17_login` on branch `17_login`. `subagent stop` keeps the worktree and the branch; merge and remove them with Git.
@@ -693,4 +700,4 @@ The security audit of `038c798` confirmed these limits. Fixes are planned; until
 
 ## Credits
 
-Pi Subagent is the work of [Mario Zechner](https://github.com/badlogic), who also created [Pi](https://pi.dev). The design is his: each subagent is a full Pi in its own tmux session, results come from the durable transcript and not the screen, and children are suspended and resumed with their parent session. This fork adds the changes above, their tests, and this README. Thank you, Mario, for building Pi and this extension, and for sharing them.
+Pi Subagent builds on the upstream [pi-subagent](https://github.com/badlogic/pi-subagent/tree/4fc1fe5178d1a2b474794a5ee39e7295844e9d3c) extension, from the project that created [Pi](https://pi.dev). Its design is the core: each subagent is a full Pi in its own tmux session, results come from the durable transcript and not the screen, and children are suspended and resumed with their parent session. This fork adds the changes above, their tests, and this README.

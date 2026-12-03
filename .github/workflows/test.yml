@@ -7,13 +7,20 @@ on:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 24
       - run: sudo apt-get update && sudo apt-get install -y tmux
+        if: runner.os == 'Linux'
+      - run: brew install tmux
+        if: runner.os == 'macOS'
       - run: npm test
       # verify:e2e runs real Pi with a fake model, so it needs no login. It is the only check that loads index.ts.
       - run: npm install -g @earendil-works/pi-coding-agent@1.5.2
