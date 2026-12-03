@@ -107,7 +107,7 @@ An agent file such as `~/.pi/agent/agents/implementer.md` holds a model, thinkin
 <tr>
 <td valign="top">
 
-### ⏱️ Nothing waits for ever
+### Nothing waits for ever
 `--timeout 10m` stops a child that has not answered. A child that cannot start (no login, a trust prompt) is reported within about 15 s with Pi's own error.
 
 </td>
@@ -684,7 +684,7 @@ The security audit of `038c798` confirmed these limits. Fixes are planned; until
 | `PI_SUBAGENT_ALLOW_UNGUARDED=1` can reach later Pi processes in the same tmux server | Prefer the `subagentAllowUnguarded` setting |
 | Child text is shown in the parent with terminal control characters | Do not run untrusted children in a terminal you rely on for secrets |
 
-## 🆘 Help and known limits
+## Help and known limits
 
 - A child does not start or answers nothing: `subagent status <handle>` shows its state, and `tmux attach -t pi-subagent-<handle>` shows its screen. A child that cannot start is reported within about 15 s with Pi's error.
 - Your Pi feels slow with children: check that the parent loads this version (`subagent agents` works; older versions have no such command); a child started by an older version still costs `tmux` calls each second until you stop it.
