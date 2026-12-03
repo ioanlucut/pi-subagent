@@ -12,7 +12,7 @@
 ![node](https://img.shields.io/badge/node-%E2%89%A522.19-339933?logo=node.js&logoColor=white)
 ![tmux](https://img.shields.io/badge/needs-tmux-1BB91F?logo=tmux&logoColor=white)
 
-**[Quick start](#-quick-start)** · **[Features](#-features)** · **[How it works](#-how-it-works)** · **[Reference](#-reference)** · **[Trust limits](#-trust-limits)** · **[Help](#-help-and-known-limits)**
+**[Quick start](#quick-start)** · **[Features](#features)** · **[How it works](#how-it-works)** · **[Reference](#reference)** · **[Trust limits](#trust-limits)** · **[Help](#help-and-known-limits)**
 
 </div>
 
@@ -28,7 +28,7 @@ you  ──►  parent Pi  ──spawn──►  ⟳ review     own Pi · own tm
 > [!TIP]
 > You do not need to learn a command. Ask Pi in plain words, such as *"get a read-only review of this diff from another model"*. The package gives Pi a `subagent` tool and a skill that tells it how.
 
-## ⚡ Quick start
+## Quick start
 
 ```sh
 git clone git@github.com:ioanlucut/pi-subagent.git ~/WORK/dev/pi-subagent
@@ -59,19 +59,19 @@ Subagent review (a1b2c3) finished
 
 Needs Pi, Node.js 22.19 or newer, and tmux. Full setup: [Install](#install).
 
-## ✨ Features
+## Features
 
 <table>
 <tr>
 <td width="50%" valign="top">
 
-### 🗣️ Ask in plain words
+### Ask in plain words
 A `subagent` **tool** and a bundled **skill** teach Pi when and how to delegate. The same actions exist as a CLI.
 
 </td>
 <td width="50%" valign="top">
 
-### 📬 Answers come to you
+### Answers come to you
 Each finished turn arrives in the parent chat as a message: no waiting, no polling. A long answer arrives as its first 2,000 characters plus a file with all of it.
 
 </td>
@@ -79,13 +79,13 @@ Each finished turn arrives in the parent chat as a message: no waiting, no polli
 <tr>
 <td valign="top">
 
-### 👀 See every child
+### See every child
 One live row per child below the editor: state, time, last action, tokens, cost. Inside [Herdr](https://github.com/herdrdev/herdr), each working child opens in a read-only pane beside you. `/subagent` jumps into any child.
 
 </td>
 <td valign="top">
 
-### 🚦 A queue, not a pile-up
+### A queue, not a pile-up
 At most **4** children per session run at once (`subagentLimit`). The rest queue and start by themselves; Pi is told which finished children to stop to free a slot.
 
 </td>
@@ -93,13 +93,13 @@ At most **4** children per session run at once (`subagentLimit`). The rest queue
 <tr>
 <td valign="top">
 
-### 🌳 Parallel coding without conflicts
+### Parallel coding without conflicts
 `--worktree 17_login` gives a child its own Git worktree and branch, so many implementers can edit one repository at once. A merger can take an existing branch.
 
 </td>
 <td valign="top">
 
-### 🎭 Roles you write once
+### Roles you write once
 An agent file such as `~/.pi/agent/agents/implementer.md` holds a model, thinking level, tools, and instructions. Then `spawn --agent implementer` is enough.
 
 </td>
@@ -113,7 +113,7 @@ An agent file such as `~/.pi/agent/agents/implementer.md` holds a model, thinkin
 </td>
 <td valign="top">
 
-### 🪶 Light and fast children
+### Light and fast children
 `--no-extensions --no-mcp` starts a child with almost nothing loaded, and it still gets the package that provides its model (`claude-code`, `router`, …).
 
 </td>
@@ -121,13 +121,13 @@ An agent file such as `~/.pi/agent/agents/implementer.md` holds a model, thinkin
 <tr>
 <td valign="top">
 
-### 🛡️ Safe by default
+### Safe by default
 Every child keeps the command guard [`cc-safety-net`](https://ccsafetynet.com); only you can turn it off. A cloned repository's agent files cannot run code, read your files, or pass options to Pi.
 
 </td>
 <td valign="top">
 
-### 💾 Work survives a quit or a crash
+### Work survives a quit or a crash
 Quit Pi and its children pause with their history; resume, and a child cut mid-task finishes it and reports. A crashed parent leaves no orphans. Answers and queued messages stay on disk until they arrive.
 
 </td>
@@ -135,20 +135,20 @@ Quit Pi and its children pause with their history; resume, and a child cut mid-t
 <tr>
 <td valign="top">
 
-### 🏎️ Your Pi stays fast
+### Your Pi stays fast
 The parent checks its children without starting a single program, and only while it has children. Herdr panes and quitting run in the background.
 
 </td>
 <td valign="top">
 
-### 🔒 Safe in parallel
+### Safe in parallel
 Parallel spawns, two resumes of one child, and two Pi on one session keep the limit and never start a child twice: every change to a run is made under a lock.
 
 </td>
 </tr>
 </table>
 
-## 🧭 Typical uses
+## Typical uses
 
 <details open>
 <summary><b>A second opinion from another model</b></summary>
@@ -184,7 +184,7 @@ One model finds some bugs and misses others. The [Audit with three models](#audi
 
 </details>
 
-## 🔍 How it works
+## How it works
 
 ```mermaid
 flowchart TD
@@ -213,13 +213,13 @@ Full table: [Lifecycle](#lifecycle).
 
 </details>
 
-## 📊 Built and checked
+## Built and checked
 
 | What | How |
 | --- | --- |
 | **Tests** | 222 unit and integration tests, `npm run verify:spec` (one check per spec ticket), and `npm run verify:e2e` (real Pi processes with a fake model, no login); CI runs `npm test` and `verify:e2e` on each pull request |
 | **Reviews** | Seven independent review rounds on four models (Opus, Fable, Astra, Sol), plus a real-model run; every finding was reproduced with a probe before it was fixed |
-| **Security** | Agent files from a cloned repository, model-written tool arguments, and the command guard are treated as trust boundaries; each fix has a regression test. A sandboxed security audit (30 agents, no network) found no remote or cross-user attack; its 8 local findings are listed in [Trust limits](#-trust-limits) |
+| **Security** | Agent files from a cloned repository, model-written tool arguments, and the command guard are treated as trust boundaries; each fix has a regression test. A sandboxed security audit (30 agents, no network) found no remote or cross-user attack; its 8 local findings are listed in [Trust limits](#trust-limits) |
 | **History** | [Spec #14](https://github.com/ioanlucut/pi-subagent/issues/14), 46 tickets, merged in [#25](https://github.com/ioanlucut/pi-subagent/pull/25), [#51](https://github.com/ioanlucut/pi-subagent/pull/51), [#53](https://github.com/ioanlucut/pi-subagent/pull/53), [#59](https://github.com/ioanlucut/pi-subagent/pull/59), [#60](https://github.com/ioanlucut/pi-subagent/pull/60), [#67](https://github.com/ioanlucut/pi-subagent/pull/67) |
 
 <details>
@@ -232,12 +232,12 @@ Full table: [Lifecycle](#lifecycle).
 | 3. Build | Tickets #15–#24 and #26, then verification rounds #27–#44, merged in [#25](https://github.com/ioanlucut/pi-subagent/pull/25) |
 | 4. Review rounds | Fresh reviewers on other models found bugs; each was reproduced with a probe, then fixed: [#51](https://github.com/ioanlucut/pi-subagent/pull/51), [#53](https://github.com/ioanlucut/pi-subagent/pull/53), [#59](https://github.com/ioanlucut/pi-subagent/pull/59), [#67](https://github.com/ioanlucut/pi-subagent/pull/67) |
 | 5. Docs | A guide ([#60](https://github.com/ioanlucut/pi-subagent/pull/60)) and this front page ([#68](https://github.com/ioanlucut/pi-subagent/pull/68)) |
-| 6. Security audit | Recon, two hunting waves, two coverage critics, and an independent verifier for each candidate; code ran only in a locked container. Result: [Trust limits](#-trust-limits) |
+| 6. Security audit | Recon, two hunting waves, two coverage critics, and an independent verifier for each candidate; code ran only in a locked container. Result: [Trust limits](#trust-limits) |
 | Open | Rare timing edge cases in [#36](https://github.com/ioanlucut/pi-subagent/issues/36) |
 
 </details>
 
-## 🍴 Where this fork comes from
+## Where this fork comes from
 
 This is a fork of [badlogic/pi-subagent](https://github.com/badlogic/pi-subagent) by [Mario Zechner](https://mariozechner.at), who also created Pi. His design is the core: each child is a full Pi in its own tmux session, answers come from the saved transcript and not the screen, and children pause and resume with their parent. Upstream has the CLI (`spawn`, `list`, `status`, `rename`, `wait`, `send`, `stop`) and attaching to a child. Upstream has issues and pull requests disabled, so the changes live here.
 
@@ -246,22 +246,22 @@ This is a fork of [badlogic/pi-subagent](https://github.com/badlogic/pi-subagent
 
 | | Upstream | This fork |
 | --- | :---: | :---: |
-| Full Pi child in its own tmux session | ✅ | ✅ |
-| CLI: `spawn`, `list`, `status`, `rename`, `wait`, `send`, `stop` | ✅ | ✅ |
-| Pause and resume children with the parent session | ✅ | ✅ |
-| `subagent` model tool and a skill that teaches it | – | ✅ |
-| Answers arrive as chat messages, kept on disk until delivered | – | ✅ |
-| One live row per child; Herdr panes | – | ✅ |
-| Queue with a limit per session | – | ✅ |
-| Time limits; failed starts reported in about 15 s | – | ✅ |
-| Agent files (roles), safe against cloned repositories | – | ✅ |
-| Light children that keep their provider | – | ✅ |
-| Command guard in every child, off only with your consent | – | ✅ |
-| `--worktree` per child, existing branches too | – | ✅ |
-| Parent checks children without starting a program | – | ✅ |
-| Resume finishes cut work; queued messages survive a quit | – | ✅ |
-| Locks: parallel calls and two Pi on one session stay correct | – | ✅ |
-| `resume`, `last`, `interrupt`, `agents` commands | – | ✅ |
+| Full Pi child in its own tmux session | yes | yes |
+| CLI: `spawn`, `list`, `status`, `rename`, `wait`, `send`, `stop` | yes | yes |
+| Pause and resume children with the parent session | yes | yes |
+| `subagent` model tool and a skill that teaches it | no | yes |
+| Answers arrive as chat messages, kept on disk until delivered | no | yes |
+| One live row per child; Herdr panes | no | yes |
+| Queue with a limit per session | no | yes |
+| Time limits; failed starts reported in about 15 s | no | yes |
+| Agent files (roles), safe against cloned repositories | no | yes |
+| Light children that keep their provider | no | yes |
+| Command guard in every child, off only with your consent | no | yes |
+| `--worktree` per child, existing branches too | no | yes |
+| Parent checks children without starting a program | no | yes |
+| Resume finishes cut work; queued messages survive a quit | no | yes |
+| Locks: parallel calls and two Pi on one session stay correct | no | yes |
+| `resume`, `last`, `interrupt`, `agents` commands | no | yes |
 
 | Issue | Upstream behaviour | Here |
 | --- | --- | --- |
@@ -270,7 +270,7 @@ This is a fork of [badlogic/pi-subagent](https://github.com/badlogic/pi-subagent
 
 </details>
 
-## 📖 Words used here
+## Words used here
 
 <details>
 <summary><b>parent, child, handle, slot, queued, suspended, …</b></summary>
@@ -291,7 +291,7 @@ This is a fork of [badlogic/pi-subagent](https://github.com/badlogic/pi-subagent
 
 </details>
 
-## 📚 Reference
+## Reference
 
 Everything below is the full reference: install, every command and option, configuration, agent files, recipes, the lifecycle, internals, and development.
 
@@ -668,7 +668,7 @@ npm test
 
 Upstream has no license file.
 
-## 🧱 Trust limits
+## Trust limits
 
 > [!IMPORTANT]
 > A child runs as you, with your environment. The command guard is a safety net, not a sandbox: a model with `bash` can remove it.
@@ -691,6 +691,6 @@ The security audit of `038c798` confirmed these limits. Fixes are planned; until
 - A queued child does not start: a finished child still holds its slot. `subagent list`, then `subagent stop` the ones you no longer need.
 - Open edge cases, mostly rare timing, are listed in [#36](https://github.com/ioanlucut/pi-subagent/issues/36).
 
-## 🙏 Credits
+## Credits
 
 Pi Subagent is the work of [Mario Zechner](https://github.com/badlogic), who also created [Pi](https://pi.dev). The design is his: each subagent is a full Pi in its own tmux session, results come from the durable transcript and not the screen, and children are suspended and resumed with their parent session. This fork adds the changes above, their tests, and this README. Thank you, Mario, for building Pi and this extension, and for sharing them.
