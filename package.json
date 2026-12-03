@@ -2,6 +2,7 @@
   "name": "@earendil-works/pi-subagent",
   "version": "0.1.0",
   "description": "Pi extension: hand work to child Pis in tmux, with a queue, time limits, worktrees, and answers delivered to your chat.",
+  "license": "SEE LICENSE IN LICENSE",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/ioanlucut/pi-subagent.git"

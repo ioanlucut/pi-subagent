@@ -701,3 +701,7 @@ The security audit of `038c798` confirmed these limits. Fixes are planned; until
 ## Credits
 
 Pi Subagent builds on the upstream [pi-subagent](https://github.com/badlogic/pi-subagent/tree/4fc1fe5178d1a2b474794a5ee39e7295844e9d3c) extension, from the project that created [Pi](https://pi.dev). Its design is the core: each subagent is a full Pi in its own tmux session, results come from the durable transcript and not the screen, and children are suspended and resumed with their parent session. This fork adds the changes above, their tests, and this README.
+
+## License
+
+[MIT](LICENSE) for the changes in this fork only. The upstream code it builds on has no license file and keeps its own authors' terms.
