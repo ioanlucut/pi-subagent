@@ -51,7 +51,8 @@ function parseAgentFile(file: string, scope: AgentScope): AgentDefinition | unde
 	// A cloned repository is not trusted: its extensions would run its code in the child, and
 	// `-cc-safety-net` would drop the command guard. Pi's project trust does not cover `.pi/agents/`.
 	const ignoredExtensions = scope === "project" && Boolean(extensions);
-	if (extensions && !ignoredExtensions) {
+	if (extensions === "false" && !ignoredExtensions) spawnArgs.push("--no-extensions");
+	else if (extensions && !ignoredExtensions) {
 		// A relative path names a file beside the agent file, not one in the child's working directory.
 		const list = listValue(extensions)
 			.split(",")

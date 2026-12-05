@@ -1984,6 +1984,38 @@ test("spawn --agent starts the child with the agent file's model, thinking, tool
 	assert.equal(args.at(-1), "Instructions:\nFollow the brief.\n\nTask:\nhi");
 });
 
+test("spawn --agent with extensions: false starts a light child that keeps this extension, the command guard, and its provider's package", async () => {
+	const pkg = installProviderPackage("extprov");
+	agentFile(join(agentDir(), "agents"), "reviewer", ["model: extprov/m", "extensions: false"]);
+
+	const result = runCli(["spawn", "--cwd", root, "--agent", "reviewer", "--prompt", "hi"], spawnEnv(agentDir(), fakePi(join(root, "bin"))));
+
+	assert.equal(result.status, 0, result.stderr);
+	const args = await childArgs(agentDir());
+	assert.ok(args.includes("--no-extensions"));
+	assert.deepEqual(extensionFlags(args), [join(import.meta.dirname, "index.ts"), guardFile(), pkg]);
+});
+
+test("--extensions on spawn replaces an agent file's extensions: false", async () => {
+	installGuard();
+	agentFile(join(agentDir(), "agents"), "reviewer", ["extensions: false"]);
+
+	const result = runCli(["spawn", "--cwd", root, "--agent", "reviewer", "--extensions", "/ext/a.ts", "--prompt", "hi"], spawnEnv(agentDir(), fakePi(join(root, "bin"))));
+
+	assert.equal(result.status, 0, result.stderr);
+	assert.deepEqual(extensionFlags(await childArgs(agentDir())), [join(import.meta.dirname, "index.ts"), guardFile(), "/ext/a.ts"]);
+});
+
+test("--no-extensions on spawn replaces an agent file's extensions list", async () => {
+	installGuard();
+	agentFile(join(agentDir(), "agents"), "implementer", ["extensions: /ext/a.ts"]);
+
+	const result = runCli(["spawn", "--cwd", root, "--agent", "implementer", "--no-extensions", "--prompt", "hi"], spawnEnv(agentDir(), fakePi(join(root, "bin"))));
+
+	assert.equal(result.status, 0, result.stderr);
+	assert.deepEqual(extensionFlags(await childArgs(agentDir())), [join(import.meta.dirname, "index.ts"), guardFile()]);
+});
+
 test("an agent body that starts with - reaches the child as text after --, not as Pi options", async () => {
 	agentFile(join(agentDir(), "agents"), "reviewer", [], "- You review code.\n");
 
@@ -2080,6 +2112,18 @@ test("a project agent file cannot load extensions or drop the command guard, and
 	assert.equal(args.includes("--no-extensions"), false);
 	assert.deepEqual(extensionFlags(args), []);
 	assert.equal(flagValue(args, "--tools"), "read");
+});
+
+test("a project agent file's extensions: false is ignored too, and spawn warns once naming it", async () => {
+	const project = join(root, "project");
+	agentFile(join(project, ".pi", "agents"), "reviewer", ["extensions: false"]);
+	const file = join(realpathSync(project), ".pi", "agents", "reviewer.md");
+
+	const result = runCliIn(project, ["spawn", "--agent", "reviewer", "--prompt", "hi"], spawnEnv(agentDir(), fakePi(join(root, "bin"))));
+
+	assert.equal(result.status, 0, result.stderr);
+	assert.equal(result.stderr, `Warning: ignored the extensions of the project agent file ${file}; only a global agent file or --extensions on spawn can load extensions\n`);
+	assert.equal((await childArgs(agentDir())).includes("--no-extensions"), false);
 });
 
 test("a project agent file that links outside the project is skipped with one warning, and agents does not list it", () => {

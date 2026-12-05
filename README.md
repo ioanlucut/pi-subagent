@@ -467,7 +467,7 @@ Load the tdd skill. Commit with a conventional message.
 | `model`       | `--provider` and `--model` for `provider/model`, else `--model`.              |
 | `thinking`    | `--thinking`                                                                  |
 | `tools`       | `--tools`                                                                     |
-| `extensions`  | `--extensions`. A relative path is relative to the agent file. Global only.   |
+| `extensions`  | `--extensions`. A relative path is relative to the agent file. `false` is `--no-extensions`. Global only. |
 | `mcp`         | `false` is `--no-mcp`.                                                        |
 | `timeout`     | `--timeout`                                                                   |
 | body          | First prompt: `Instructions:` and the body, before the `--prompt` text.       |
