@@ -230,7 +230,9 @@ function applyAgent(args: string[]): { args: string[]; instructions?: string } {
 	}
 	const rest = args.filter((_arg, i) => i !== index && i !== index + 1);
 	const ownExtensions = rest.includes("--no-extensions") || rest.includes("--extensions");
-	const roleArgs = agent.spawnArgs.filter((arg, i, all) => !ownExtensions || (arg !== "--extensions" && all[i - 1] !== "--extensions"));
+	const roleArgs = agent.spawnArgs.filter(
+		(arg, i, all) => !ownExtensions || (arg !== "--no-extensions" && arg !== "--extensions" && all[i - 1] !== "--extensions"),
+	);
 	return { args: [...roleArgs, ...rest], instructions: agent.body || undefined };
 }
 
