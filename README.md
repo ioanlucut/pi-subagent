@@ -460,17 +460,17 @@ mcp: false
 Load the tdd skill. Commit with a conventional message.
 ```
 
-| Field         | Same as                                                                       |
-| ------------- | ----------------------------------------------------------------------------- |
-| `name`        | `--agent <name>`. Default: the file name without `.md`.                       |
-| `description` | The text `subagent agents` shows.                                             |
-| `model`       | `--provider` and `--model` for `provider/model`, else `--model`.              |
-| `thinking`    | `--thinking`                                                                  |
-| `tools`       | `--tools`                                                                     |
+| Field         | Same as                                                                                                   |
+| ------------- | --------------------------------------------------------------------------------------------------------- |
+| `name`        | `--agent <name>`. Default: the file name without `.md`.                                                   |
+| `description` | The text `subagent agents` shows.                                                                         |
+| `model`       | `--provider` and `--model` for `provider/model`, else `--model`.                                          |
+| `thinking`    | `--thinking`                                                                                              |
+| `tools`       | `--tools`                                                                                                 |
 | `extensions`  | `--extensions`. A relative path is relative to the agent file. `false` is `--no-extensions`. Global only. |
-| `mcp`         | `false` is `--no-mcp`.                                                        |
-| `timeout`     | `--timeout`                                                                   |
-| body          | First prompt: `Instructions:` and the body, before the `--prompt` text.       |
+| `mcp`         | `false` is `--no-mcp`.                                                                                    |
+| `timeout`     | `--timeout`                                                                                               |
+| body          | First prompt: `Instructions:` and the body, before the `--prompt` text.                                   |
 
 Flags on `spawn` override the file: `--agent implementer --model x` uses model `x`. `--extensions` or `--no-extensions` replaces the file's extensions.
 
