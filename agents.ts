@@ -52,11 +52,14 @@ function parseAgentFile(file: string, scope: AgentScope): AgentDefinition | unde
 	// `-cc-safety-net` would drop the command guard. Pi's project trust does not cover `.pi/agents/`.
 	const ignoredExtensions = scope === "project" && Boolean(extensions);
 	if (extensions && !ignoredExtensions) {
-		// A relative path names a file beside the agent file, not one in the child's working directory.
-		const list = listValue(extensions)
-			.split(",")
-			.map((entry) => (/^([a-z]+:|-|\/)/.test(entry) ? entry : resolve(dirname(file), entry)));
-		spawnArgs.push("--extensions", list.join(","));
+		if (extensions === "false") spawnArgs.push("--no-extensions");
+		else {
+			// A relative path names a file beside the agent file, not one in the child's working directory.
+			const list = listValue(extensions)
+				.split(",")
+				.map((entry) => (/^([a-z]+:|-|\/)/.test(entry) ? entry : resolve(dirname(file), entry)));
+			spawnArgs.push("--extensions", list.join(","));
+		}
 	}
 	if (fields.get("mcp") === "false") spawnArgs.push("--no-mcp");
 	if (fields.get("timeout")) spawnArgs.push("--timeout", fields.get("timeout") as string);
