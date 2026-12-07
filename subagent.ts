@@ -14,6 +14,7 @@ import { reportStuckStarts } from "./start-check.ts";
 import { userAllowsUnguarded } from "./unguarded.ts";
 import {
 	assistantText,
+	disabledReason,
 	awaitsLaunchTurn,
 	getAgentDir,
 	effectiveRunState,
@@ -236,7 +237,14 @@ function applyAgent(args: string[]): { args: string[]; instructions?: string } {
 	return { args: [...roleArgs, ...rest], instructions: agent.body || undefined };
 }
 
+/** `spawn` and `resume` start children; the other commands still inspect and stop the ones that exist. */
+function failIfDisabled(): void {
+	const reason = disabledReason();
+	if (reason) fail(`Subagents are off in this Pi: ${reason}`);
+}
+
 async function spawnSubagent(callerArgs: string[]): Promise<void> {
+	failIfDisabled();
 	if (process.env.PI_SUBAGENT_RUN_DIR || process.env.PI_SUBAGENT_NESTED) fail("Nested subagents are disabled");
 	const { args, instructions } = applyAgent(callerArgs);
 	let name: string | undefined;
@@ -561,6 +569,7 @@ async function stopSubagent(args: string[]): Promise<void> {
  * It queues as `spawn` does, behind the limit of the parent session that runs this command.
  */
 function resumeSubagent(args: string[]): void {
+	failIfDisabled();
 	if (args.length !== 1) usage();
 	const metadata = getRun(args[0]);
 	if (!metadata.suspended || metadata.state === "queued" || tmuxSessionExists(metadata.tmuxSession)) fail(`${metadata.handle} is not suspended`);

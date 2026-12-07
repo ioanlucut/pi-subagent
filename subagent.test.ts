@@ -22,6 +22,7 @@ import { runSubagentTool, TOOL_ACTIONS } from "./tool.ts";
 import { recordUnguardedChoice } from "./unguarded.ts";
 import {
 	claimRunDir,
+	disabledReason,
 	effectiveRunState,
 	guarded,
 	getRunsDir,
@@ -60,6 +61,10 @@ beforeEach(() => {
 	delete process.env.PI_SUBAGENT_PARENT_PID;
 	delete process.env.PI_SUBAGENT_PARENT_STARTED;
 	delete process.env.PI_SUBAGENT_ALLOW_UNGUARDED;
+	// Set when the tests run from a Pi that T3 Code started: they would turn the package off.
+	delete process.env.PI_SUBAGENT_DISABLED;
+	delete process.env.T3_PI_MCP_EXTENSION_PATH;
+	delete process.env.T3_MCP_URL;
 	process.env.PI_CODING_AGENT_DIR = join(root, "agent");
 });
 
@@ -2264,4 +2269,22 @@ test("the bundled skill names the subagent tool first and the CLI second", () =>
 	const skill = readFileSync(join(import.meta.dirname, "skills", "subagent", "SKILL.md"), "utf8");
 	const tool = skill.indexOf("Use the `subagent` tool first");
 	assert.ok(tool > 0 && tool < skill.indexOf("Use the CLI second"));
+});
+
+test("a Pi that T3 Code runs starts no children, and PI_SUBAGENT_DISABLED=0 keeps them on", () => {
+	const t3 = { T3_PI_MCP_EXTENSION_PATH: "/t3/ext.ts", T3_MCP_URL: "http://127.0.0.1:1/mcp" };
+	assert.match(disabledReason(t3) ?? "", /delegate_task/);
+	assert.equal(disabledReason({ ...t3, PI_SUBAGENT_DISABLED: "0" }), undefined);
+	assert.equal(disabledReason({ PI_SUBAGENT_DISABLED: "1" }), "PI_SUBAGENT_DISABLED is set");
+	assert.equal(disabledReason({ T3_MCP_URL: "http://127.0.0.1:1/mcp" }), undefined, "a T3 terminal tab is a plain shell");
+	assert.equal(disabledReason({}), undefined);
+
+	for (const args of [["spawn", "--prompt", "hi"], ["resume", "abc123"]]) {
+		const result = runCli(args, { ...spawnEnv(agentDir(), fakePi(join(root, "bin"))), ...t3 });
+		assert.equal(result.status, 1, args[0]);
+		assert.match(result.stderr, /Subagents are off in this Pi: .*delegate_task/, args[0]);
+	}
+	assert.deepEqual(listRuns(), [], "no run was written");
+	const list = runCli(["list"], { ...t3 });
+	assert.equal(list.status, 0, list.stderr);
 });

@@ -183,6 +183,20 @@ export function forOneRun<T>(run: RunMetadata, fn: () => T, skipped: T): T {
 	}
 }
 
+/**
+ * Why this Pi must start no children, or undefined. T3 Code ends an idle Pi after 2 minutes, which suspends its
+ * children until the thread gets a new message, so a Pi that T3 Code runs uses T3's `delegate_task` instead.
+ * `PI_SUBAGENT_DISABLED=0` keeps the package on there; any other value turns it off everywhere.
+ */
+export function disabledReason(env: NodeJS.ProcessEnv = process.env): string | undefined {
+	const flag = env.PI_SUBAGENT_DISABLED;
+	if (flag === "0") return undefined;
+	if (flag) return "PI_SUBAGENT_DISABLED is set";
+	if (env.T3_PI_MCP_EXTENSION_PATH && env.T3_MCP_URL)
+		return "T3 Code runs this Pi and ends it when idle, which stops its children; use T3's delegate_task instead";
+	return undefined;
+}
+
 export function getAgentDir(): string {
 	return process.env.PI_CODING_AGENT_DIR || join(homedir(), ".pi", "agent");
 }
