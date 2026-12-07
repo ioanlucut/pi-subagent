@@ -432,6 +432,7 @@ A light child loads only the extension files you left on: a package's filter in 
 | `PI_SUBAGENT_LIMIT` | unset | Overrides `subagentLimit`. Set it before you start Pi. |
 | `PI_SUBAGENT_NOTIFY=0` | on | No result messages in the parent chat; use `wait`. |
 | `PI_SUBAGENT_HERDR_PANES=0` | on inside Herdr | No Herdr pane per working child. |
+| `PI_SUBAGENT_DISABLED` | off, on in a Pi that T3 Code runs | Any value but `0`: no `subagent` tool, skill, or `/subagent`, and `spawn` and `resume` fail; `list`, `status`, `last`, and `stop` still work. T3 Code ends an idle Pi after 2 minutes, which stops its children, so a Pi with `T3_PI_MCP_EXTENSION_PATH` and `T3_MCP_URL` is off by default: use T3's `delegate_task` there. `0` keeps it on. |
 | `PI_SUBAGENT_WORKTREE_ROOT` | `~/WORK/dev/.worktrees` | Root for `--worktree`; the worktree is `<root>/<repo>/<topic>`. |
 | `PI_SUBAGENT_PI` | `pi` | The program a child runs, for tests. |
 | `subagentAllowUnguarded` in `~/.pi/agent/settings.json` | `false` | `true`: `spawn` accepts `-cc-safety-net` in `--extensions`, and starts a light child when no command guard is installed; the child runs without the command guard. |

@@ -7,6 +7,7 @@ import { InboxDelivery } from "./inbox.ts";
 import { claimResultDelivery } from "./outbox.ts";
 import {
 	claimRunDir,
+	disabledReason,
 	guarded,
 	effectiveRunState,
 	isLive,
@@ -51,6 +52,8 @@ export default function subagentExtension(pi: ExtensionAPI) {
 	const runDir = claimRunDir();
 	// A Pi started from a child's tools: neither a parent nor that child.
 	if (!runDir && process.env.PI_SUBAGENT_NESTED) return;
+	// A parent that must start no children gets no tool, skill, command, or session hooks.
+	if (!runDir && disabledReason()) return;
 	if (!runDir) {
 		pi.on("resources_discover", () => ({ skillPaths: [join(packageDir, "skills")] }));
 		// A child cannot spawn, so only a parent gets the tool.
